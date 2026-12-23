@@ -1,0 +1,50 @@
+/* Solaris Shores GP page shell: the canvas is the game, this only frames it. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #160b2e; }
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: "Trebuchet MS", Verdana, system-ui, sans-serif;
+  background:
+    radial-gradient(1100px 520px at 50% -10%, #5b2a86 0%, transparent 60%),
+    linear-gradient(180deg, #160b2e 0%, #24104a 55%, #160b2e 100%);
+}
+#stage { position: relative; width: min(1280px, 100vw); padding: 10px 10px 2px; }
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  border: 3px solid #ffb347;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .65), 0 0 0 6px rgba(255, 179, 71, .12);
+  background: #2a1454;
+}
+#hint-bar {
+  margin: 8px 2px 10px;
+  text-align: center;
+  color: #ffd9a0;
+  font-size: 14px;
+  letter-spacing: .04em;
+}
+#touch-controls {
+  position: absolute;
+  inset: 10px 10px auto;
+  aspect-ratio: 16 / 9;
+  display: none;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 0 14px 44px;
+  pointer-events: none;
+}
+.touch-cluster { display: flex; gap: 10px; pointer-events: auto; }
+.touch-cluster button {
+  min-width: 64px; height: 56px; padding: 0 12px;
+  border-radius: 14px; border: 2px solid rgba(255, 255, 255, .75);
+  background: rgba(22, 11, 46, .55); color: #fff;
+  font: 700 15px "Trebuchet MS", Verdana, sans-serif;
+  touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.touch-cluster button:active { background: rgba(255, 140, 66, .8); }
+@media (pointer: coarse) { #touch-controls { display: flex; } #hint-bar { display: none; } }

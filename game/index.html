@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solaris Shores GP — a kart racer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="game-canvas" width="1280" height="720"></canvas>
+  <div id="touch-controls" aria-hidden="true">
+    <div class="touch-cluster">
+      <button id="touch-left" type="button">◀</button>
+      <button id="touch-right" type="button">▶</button>
+    </div>
+    <div class="touch-cluster">
+      <button id="touch-drift" type="button">DRIFT</button>
+      <button id="touch-item" type="button">ITEM</button>
+      <button id="touch-brake" type="button">BRAKE</button>
+      <button id="touch-gas" type="button">GAS</button>
+    </div>
+  </div>
+  <p id="hint-bar">WASD / arrows drive · SHIFT drift · SPACE use item · P pause · M mute · R reset to track</p>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
